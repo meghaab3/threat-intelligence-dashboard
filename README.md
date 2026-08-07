@@ -62,9 +62,6 @@ Threat-Intelligence-Dashboard/
 
 ![Attack Table](screenshots/attack_table.png)
 
-### Charts
-
-![Charts](screenshots/chart.png)
 
 ---
 
