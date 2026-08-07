@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Threat Intelligence Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+</head>
+
+<body>
+
+
+<div style="text-align:right; margin-bottom:20px;">
+
+    <a href="/logout">
+        <button>Logout</button>
+    </a>
+
+</div>
+
+<h1>Threat Intelligence Dashboard</h1>
+<div class="dashboard">
+<div class="card">
+<h2>Total Attacks : {{ total_attacks }}</h2>
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Search by IP, Username or Password..."
+    onkeyup="searchTable()"
+>
+</div>
+<div class="card">
+<h2>Most Common Username : {{ top_username }}</h2>
+</div>
+
+<div class="card">
+<h2>Most Common Password : {{ top_password }}</h2>
+</div>
+</div>
+<div class="card">
+<h2>Top Attacker IP : {{ top_ip }}</h2>
+</div>
+
+<div class="card">
+<h2>Number of Attacks : {{ attack_count }}</h2>
+</div>
+<a href="/download">
+    <button>⬇ Download Attack Logs</button>
+</a>
+
+<div class="card">
+    <h2>Threat Level</h2>
+    <h1>{{ threat_level }}</h1>
+</div>
+<h2>Latest Attacks</h2>
+
+<table id="attackTable">
+
+<tr>
+<th>Time</th>
+<th>IP Address</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+
+{% for attack in latest_attacks %}
+
+<tr>
+
+<td>{{ attack[0] }}</td>
+
+<td>{{ attack[1] }}</td>
+
+<td>{{ attack[2] }}</td>
+
+<td>{{ attack[3] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+<h2>Attack Statistics</h2>
+
+<div class="card">
+
+<canvas id="attackChart"></canvas>
+
+</div>
+<script>
+
+const ctx = document.getElementById('attackChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['Total Attacks','Top IP Attacks'],
+
+        datasets: [{
+
+            label: 'Attack Statistics',
+
+            data: [{{ chart_total }}, {{ chart_top }}]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive:true,
+
+        scales:{
+            y:{
+                beginAtZero:true
+            }
+        }
+
+    }
+
+});
+
+
+</script>
+<script>
+
+setTimeout(function(){
+
+    location.reload();
+
+},10000);
+
+</script>
+<script>
+
+function searchTable(){
+
+    let input = document.getElementById("searchInput");
+
+    let filter = input.value.toUpperCase();
+
+    let table = document.getElementById("attackTable");
+
+    let tr = table.getElementsByTagName("tr");
+
+    for(let i=1;i<tr.length;i++){
+
+        let rowText = tr[i].textContent || tr[i].innerText;
+
+        if(rowText.toUpperCase().indexOf(filter)>-1){
+
+            tr[i].style.display="";
+
+        }else{
+
+            tr[i].style.display="none";
+
+        }
+
+    }
+
+}
+
+</script>
+</body>
+
+</html>
